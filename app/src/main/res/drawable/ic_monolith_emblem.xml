@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Sculpted angular gunmetal Wing-M silhouette -->
+    <path
+        android:fillColor="#5C646E"
+        android:pathData="M22,26 L48,46 L48,54 L26,54 Z" />
+    <path
+        android:fillColor="#DCE2E8"
+        android:pathData="M22,26 L44,44 L36,48 L24,38 Z" />
+    <path
+        android:fillColor="#5C646E"
+        android:pathData="M86,26 L60,46 L60,54 L82,54 Z" />
+    <path
+        android:fillColor="#DCE2E8"
+        android:pathData="M86,26 L64,44 L72,48 L84,38 Z" />
+    <path
+        android:fillColor="#2B3036"
+        android:pathData="M28,58 L42,58 L42,84 L32,74 Z" />
+    <path
+        android:fillColor="#2B3036"
+        android:pathData="M80,58 L66,58 L66,84 L76,74 Z" />
+    <path
+        android:fillColor="#454C54"
+        android:pathData="M45,58 L54,80 L63,58 L58,58 L54,68 L50,58 Z" />
+    <!-- Glowing Crimson QRS Pulse -->
+    <path
+        android:strokeColor="#FF2A24"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="miter"
+        android:pathData="M24,56 L42,56 L46,49 L50,64 L54,36 L58,68 L62,50 L66,56 L84,56" />
+</vector>
