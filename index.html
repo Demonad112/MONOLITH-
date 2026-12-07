@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONOLITH // Autonomous Biometric Engine — Visual Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --obsidian: #000000;
+      --slate: #0D0F12;
+      --slate-2: #14171C;
+      --gunmetal: #23282E;
+      --gunmetal-hi: #2F353D;
+      --titanium: #5C646E;
+      --silver-muted: #8A939E;
+      --silver: #DCE2E8;
+      --silver-bright: #F4F7FA;
+      --crimson: #E10600;
+      --crimson-glow: #FF2A24;
+      --optimal-tint: #4ADE80;
+      --warn-tint: #E59A38;
+      --rem-tint: #94A3B8;
+      --deep-tint: #DCE2E8;
+      --light-tint: #5C646E;
+      --chamfer-sm: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      --chamfer-md: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      --font-display: 'Chakra Petch', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body.mode-strict {
+      --optimal-tint: #DCE2E8;
+      --warn-tint: #8A939E;
+      --rem-tint: #8A939E;
+      --deep-tint: #F4F7FA;
+      --light-tint: #474F59;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100vh;
+      background: #050608;
+      color: var(--silver);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    .studio-shell {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 65% 20%, rgba(225, 6, 0, 0.06), transparent 45%),
+        linear-gradient(180deg, #07080A 0%, #020304 100%);
+    }
+
+    @media (max-width: 920px) {
+      .studio-shell { grid-template-columns: 1fr; }
+      .studio-sidebar { border-right: none !important; border-bottom: 1px solid #1E2329; padding: 16px !important; }
+      .studio-stage { padding: 20px 12px 40px !important; }
+    }
+
+    .studio-sidebar {
+      background: #090B0E;
+      border-right: 1px solid #1C2127;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .studio-brand { border-bottom: 1px solid #1B2026; padding-bottom: 14px; }
+    .studio-subtitle { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--silver-muted); text-transform: uppercase; margin-top: 8px; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 8px; }
+    .ctrl-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--titanium); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+    .seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .seg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .metal-btn {
+      background: linear-gradient(180deg, #1E2228 0%, #111418 100%);
+      border: 1px solid #2D333B;
+      color: var(--silver-muted);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 10px;
+      cursor: pointer;
+      clip-path: var(--chamfer-sm);
+      transition: all 0.15s ease;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .metal-btn:hover { border-color: #4D5560; color: var(--silver-bright); }
+    .metal-btn.active { background: linear-gradient(180deg, #2A2F37 0%, #171A1F 100%); border-color: var(--crimson); color: var(--silver-bright); box-shadow: inset 0 -2px 0 var(--crimson-glow); }
+    .metal-btn.crimson-cta { background: linear-gradient(180deg, #E10600 0%, #9E0400 100%); border-color: #FF4A44; color: #FFFFFF; }
+    .metal-btn.crimson-cta:hover { filter: brightness(1.12); }
+
+    .swatch-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .swatch { height: 28px; border: 1px solid #2B3036; }
+    .swatch-hex { font-family: var(--font-mono); font-size: 9px; color: var(--silver-muted); margin-top: 4px; text-align: center; }
+
+    .spec-note { background: #0E1115; border-left: 2px solid var(--crimson); padding: 10px 12px; font-size: 11.5px; line-height: 1.5; color: var(--silver-muted); }
+    .spec-note strong { color: var(--silver); font-weight: 600; }
+
+    .studio-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px; gap: 14px; }
+
+    .device-frame {
+      width: 100%;
+      max-width: 404px;
+      height: 820px;
+      max-height: calc(100vh - 48px);
+      min-height: 640px;
+      background: linear-gradient(145deg, #2B3036 0%, #14171B 35%, #0A0C0E 70%, #242930 100%);
+      padding: 7px;
+      border-radius: 34px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(220, 226, 232, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      display: flex;
+    }
+
+    .device-screen { flex: 1; background: var(--obsidian); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid #1A1E24; }
+
+    .status-bar { height: 30px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--silver); background: var(--obsidian); flex-shrink: 0; }
+    .status-right { display: flex; align-items: center; gap: 8px; color: var(--silver-muted); }
+    .status-dot { width: 6px; height: 6px; background: var(--crimson-glow); box-shadow: 0 0 8px var(--crimson-glow); display: inline-block; }
+
+    .app-header { padding: 8px 14px 10px; background: linear-gradient(180deg, #000000 0%, #07090B 100%); border-bottom: 1px solid #1C2026; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; position: relative; }
+    .app-header::after { content: ''; position: absolute; bottom: -1px; left: 14px; width: 64px; height: 1px; background: var(--crimson-glow); box-shadow: 0 0 8px var(--crimson-glow); }
+    .header-brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .header-title-wrap { display: flex; flex-direction: column; }
+    .header-wordmark { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: var(--silver-bright); line-height: 1.05; }
+    .header-sub { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; color: var(--silver-muted); }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .strap-pill { display: flex; align-items: center; gap: 5px; padding: 5px 8px; background: linear-gradient(180deg, #1B1F25 0%, #101317 100%); border: 1px solid #2C323A; clip-path: var(--chamfer-sm); font-family: var(--font-mono); font-size: 10px; color: var(--silver); cursor: pointer; }
+    .icon-btn { width: 30px; height: 30px; background: linear-gradient(180deg, #1B1F25 0%, #101317 100%); border: 1px solid #2B3036; color: var(--silver); display: flex; align-items: center; justify-content: center; cursor: pointer; clip-path: var(--chamfer-sm); }
+    .icon-btn:hover { border-color: var(--crimson); color: #fff; }
+
+    .app-scroll { flex: 1; overflow-y: auto; padding: 12px 13px 22px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; scrollbar-color: #2B3036 #000000; }
+
+    .m-card { background: linear-gradient(160deg, #15191E 0%, #0D0F12 52%, #090B0D 100%); border: 1px solid #262B32; box-shadow: inset 0 1px 0 rgba(220, 226, 232, 0.09); padding: 13px; position: relative; clip-path: var(--chamfer-md); }
+    .m-card-crimson { background: linear-gradient(160deg, #1A1214 0%, #0E0B0C 60%, #09090B 100%); border: 1px solid rgba(225, 6, 0, 0.45); box-shadow: inset 0 1px 0 rgba(255, 42, 36, 0.22); }
+
+    .card-kicker { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.12em; color: var(--silver-muted); text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .card-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--silver-bright); text-transform: uppercase; }
+
+    .day-nav { display: flex; align-items: center; justify-content: space-between; background: #0B0D10; border: 1px solid #20252B; padding: 6px 10px; }
+    .day-nav button { background: none; border: none; color: var(--silver-muted); cursor: pointer; padding: 2px 6px; display: flex; align-items: center; }
+    .day-nav-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: var(--silver); }
+
+    .triad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pillar-plate { background: linear-gradient(180deg, #191D23 0%, #0C0E11 100%); border: 1px solid #2B3036; border-top: 2px solid #4A525C; padding: 11px 8px 10px; text-align: center; cursor: pointer; clip-path: var(--chamfer-sm); }
+    .pillar-plate.active-pillar { border-top-color: var(--crimson-glow); border-color: rgba(225, 6, 0, 0.5); background: linear-gradient(180deg, #211618 0%, #0D0E11 100%); }
+    .pillar-ring { width: 68px; height: 68px; margin: 0 auto 6px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .pillar-ring svg { width: 68px; height: 68px; transform: rotate(-90deg); }
+    .pillar-val { position: absolute; font-family: var(--font-mono); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--silver-bright); }
+    .pillar-name { font-family: var(--font-display); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--silver); text-transform: uppercase; }
+    .pillar-sub { font-family: var(--font-mono); font-size: 9px; color: var(--silver-muted); margin-top: 2px; }
+
+    .threshold-bar { height: 2px; width: 100%; background: linear-gradient(90deg, transparent 0%, var(--crimson) 25%, var(--crimson-glow) 50%, var(--crimson) 75%, transparent 100%); box-shadow: 0 0 10px rgba(255, 42, 36, 0.5); margin: 8px 0; }
+
+    .qrs-strip { background: #060709; border: 1px solid #22272E; padding: 10px 12px; }
+    .qrs-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .live-bpm { font-family: var(--font-mono); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--silver-bright); display: flex; align-items: baseline; gap: 4px; }
+    .live-bpm span { font-size: 10px; color: var(--crimson-glow); letter-spacing: 0.1em; }
+    .qrs-canvas { width: 100%; height: 54px; display: block; }
+
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .metric-tile { background: linear-gradient(155deg, #161A20 0%, #0C0E11 100%); border: 1px solid #242930; padding: 10px 11px; cursor: pointer; }
+    .metric-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; color: var(--silver-muted); text-transform: uppercase; }
+    .metric-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--silver-bright); margin: 5px 0 3px; }
+    .metric-num small { font-size: 11px; font-weight: 500; color: var(--silver-muted); margin-left: 2px; }
+    .metric-delta { font-family: var(--font-mono); font-size: 9.5px; color: var(--optimal-tint); }
+    .metric-delta.neg { color: var(--crimson-glow); }
+    .metric-delta.warn { color: var(--warn-tint); }
+
+    .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .quick-btn { background: linear-gradient(180deg, #191D23 0%, #0E1014 100%); border: 1px solid #292F36; padding: 9px 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; color: var(--silver); clip-path: var(--chamfer-sm); }
+    .quick-btn:hover { border-color: var(--crimson); color: #fff; }
+    .quick-btn span { font-family: var(--font-display); font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .chart-box { position: relative; height: 112px; background: #07090B; border: 1px solid #1E2329; padding: 8px; }
+    .chart-box canvas { width: 100%; height: 100%; display: block; }
+    .scrub-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--silver-muted); }
+
+    .stage-row { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .stage-item { display: grid; grid-template-columns: 62px 1fr 48px; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; }
+    .stage-track { height: 7px; background: #14181D; border: 1px solid #22272E; position: relative; overflow: hidden; }
+    .stage-fill { height: 100%; transition: width 0.3s ease; }
+
+    .zone-row { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; margin-bottom: 6px; }
+
+    .coach-msg { background: #101318; border: 1px solid #242A32; padding: 10px 11px; font-size: 12px; line-height: 1.5; color: var(--silver); }
+    .coach-msg.user { background: #1B1214; border-color: rgba(225, 6, 0, 0.4); margin-left: 24px; }
+    .coach-msg-head { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; color: var(--silver-muted); margin-bottom: 4px; text-transform: uppercase; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .prompt-chip { background: #13171C; border: 1px solid #2C323B; color: var(--silver); font-family: var(--font-mono); font-size: 10px; padding: 6px 9px; cursor: pointer; }
+    .prompt-chip:hover { border-color: var(--crimson); color: #fff; }
+    .chat-input-row { display: flex; gap: 6px; margin-top: 6px; }
+    .chat-input { flex: 1; background: #080A0C; border: 1px solid #2B3036; color: var(--silver-bright); font-family: var(--font-sans); font-size: 12px; padding: 9px 10px; outline: none; }
+    .chat-input:focus { border-color: var(--crimson); }
+
+    .bottom-nav { height: 62px; background: linear-gradient(180deg, #0D1014 0%, #040506 100%); border-top: 1px solid #252B33; display: grid; grid-template-columns: repeat(5, 1fr); flex-shrink: 0; position: relative; z-index: 20; }
+    .nav-tab { background: none; border: none; color: var(--titanium); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; position: relative; }
+    .nav-tab span { font-family: var(--font-display); font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-tab.active { color: var(--silver-bright); }
+    .nav-tab.active::before { content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 2px; background: var(--crimson-glow); box-shadow: 0 0 10px var(--crimson-glow); }
+
+    .sheet-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.86); z-index: 50; display: none; flex-direction: column; justify-content: flex-end; }
+    .sheet-overlay.open { display: flex; }
+    .sheet-panel { background: linear-gradient(180deg, #14181E 0%, #090B0E 100%); border-top: 2px solid var(--crimson); padding: 16px 14px 20px; max-height: 82%; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .sheet-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #242930; padding-bottom: 10px; }
+
+    .splash-overlay { position: absolute; inset: 0; background: #000000; z-index: 60; display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 36px 20px 28px; text-align: center; }
+    .splash-overlay.open { display: flex; }
+    .adaptive-icon-box { width: 96px; height: 96px; border-radius: 22px; overflow: hidden; border: 1px solid #2B3036; box-shadow: 0 12px 30px rgba(225, 6, 0, 0.28); background: #000; display: flex; align-items: center; justify-content: center; }
+
+    .toggle-switch { width: 38px; height: 20px; background: #1B2026; border: 1px solid #353C45; position: relative; cursor: pointer; }
+    .toggle-switch.on { background: rgba(225, 6, 0, 0.35); border-color: var(--crimson-glow); }
+    .toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: var(--silver); transition: transform 0.15s ease; }
+    .toggle-switch.on::after { transform: translateX(18px); background: #fff; box-shadow: 0 0 8px var(--crimson-glow); }
+
+    .journal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .journal-item { background: #0F1216; border: 1px solid #262C34; padding: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; }
+    .journal-item.logged { border-color: var(--crimson-glow); background: #1B1113; color: #fff; }
+
+    .toast-bar { position: absolute; bottom: 72px; left: 14px; right: 14px; background: #14181E; border: 1px solid var(--crimson-glow); padding: 9px 12px; font-family: var(--font-mono); font-size: 11px; color: var(--silver-bright); z-index: 70; display: none; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8); }
+    .toast-bar.show { display: flex; }
+
+    .breath-ring { width: 150px; height: 150px; margin: 10px auto; border: 2px solid #2B3036; display: flex; flex-direction: column; align-items: center; justify-content: center; clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 24px), 0 24px); background: radial-gradient(circle, rgba(225, 6, 0, 0.16) 0%, #090B0E 70%); transition: transform 1s ease-in-out, border-color 0.3s ease; }
+
+    .tab-view { display: none; flex-direction: column; gap: 11px; }
+    .tab-view.active { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <aside class="studio-sidebar">
+      <div class="studio-brand">
+        <svg viewBox="0 0 280 64" width="260" height="60" style="display:block;border:1px solid #181C21;background:#000;" aria-label="MONOLITH Horizontal Lockup">
+          <defs>
+            <linearGradient id="metalTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F4F7FA" />
+              <stop offset="50%" stop-color="#6F7883" />
+              <stop offset="100%" stop-color="#23282E" />
+            </linearGradient>
+            <linearGradient id="metalDark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4A525C" />
+              <stop offset="100%" stop-color="#171B20" />
+            </linearGradient>
+            <filter id="redGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <rect width="280" height="64" fill="#000000" />
+          <polygon points="10,10 34,27 34,32 14,32" fill="url(#metalTop)" />
+          <polygon points="62,10 38,27 38,32 58,32" fill="url(#metalTop)" />
+          <polygon points="16,36 28,36 28,55 18,48" fill="url(#metalDark)" />
+          <polygon points="56,36 44,36 44,55 54,48" fill="url(#metalDark)" />
+          <polygon points="30,36 36,51 42,36 38,36 36,43 34,36" fill="#5C646E" />
+          <polyline points="8,34 25,34 29,28 32,42 36,16 39,44 43,28 47,34 64,34" fill="none" stroke="#FF2A24" stroke-width="2.2" filter="url(#redGlow)" />
+          <text x="78" y="38" fill="url(#metalTop)" font-family="Chakra Petch, sans-serif" font-weight="700" font-size="25" letter-spacing="4.5">MONOLITH</text>
+          <line x1="78" y1="47" x2="264" y2="47" stroke="#FF2A24" stroke-width="2" filter="url(#redGlow)" />
+        </svg>
+        <div class="studio-subtitle">// NOOP v12.1.0 &rarr; MONOLITH VISUAL REFERENCE</div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Physiological State</span><span id="state-tag" style="color:var(--crimson-glow);">PEAK</span></div>
+        <div class="seg-grid cols-3">
+          <button class="metal-btn active" data-scenario="peak" onclick="setScenario('peak')">Peak 92%</button>
+          <button class="metal-btn" data-scenario="strain" onclick="setScenario('strain')">Strain 16.4</button>
+          <button class="metal-btn" data-scenario="fatigue" onclick="setScenario('fatigue')">CNS 38%</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Palette Calibration</span></div>
+        <div class="seg-grid">
+          <button class="metal-btn active" id="mode-hybrid-btn" onclick="setPaletteMode('hybrid')">Hybrid Tactical</button>
+          <button class="metal-btn" id="mode-strict-btn" onclick="setPaletteMode('strict')">Strict Obsidian</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Brand Surfaces</span></div>
+        <div class="seg-grid">
+          <button class="metal-btn" onclick="openSplash()">Splash &amp; Icon</button>
+          <button class="metal-btn" onclick="openSheet('devices')">BLE Devices</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Hardware Tokens</span></div>
+        <div class="swatch-row">
+          <div><div class="swatch" style="background:#000000;"></div><div class="swatch-hex">#000</div></div>
+          <div><div class="swatch" style="background:#0E1012;"></div><div class="swatch-hex">#0E10</div></div>
+          <div><div class="swatch" style="background:#2B3036;"></div><div class="swatch-hex">#2B30</div></div>
+          <div><div class="swatch" style="background:#5C646E;"></div><div class="swatch-hex">#5C64</div></div>
+          <div><div class="swatch" style="background:#DCE2E8;"></div><div class="swatch-hex">#DCE2</div></div>
+          <div><div class="swatch" style="background:#E10600;box-shadow:0 0 8px #FF2A24;"></div><div class="swatch-hex">#E106</div></div>
+        </div>
+      </div>
+
+      <div class="spec-note">
+        <strong>Design Direction:</strong> Anchored to the sculpted gunmetal wing-M &amp; crimson QRS lockup. Replaces soft Material cards with 45&deg; chamfered brushed-steel instrument plates, tabular telemetry readouts, and disciplined crimson thresholds.
+      </div>
+
+      <div class="ctrl-group" style="margin-top:auto;">
+        <button class="metal-btn crimson-cta" onclick="switchTab('live'); toggleLiveWorkout(true);">
+          <i data-lucide="activity" style="width:14px;height:14px;"></i>
+          Launch Live BLE Console
+        </button>
+      </div>
+    </aside>
+
+    <main class="studio-stage">
+      <div class="device-frame">
+        <div class="device-screen">
+          <div class="status-bar">
+            <span>23:28</span>
+            <div class="status-right"><span class="status-dot"></span><span>BLE</span><span>5G</span><span>84%</span></div>
+          </div>
+
+          <header class="app-header">
+            <div class="header-brand" onclick="openSplash()">
+              <svg viewBox="0 0 48 48" width="28" height="28" style="border:1px solid #2A2F36;background:#000;">
+                <polygon points="6,8 22,20 22,25 9,25" fill="#8A939E" />
+                <polygon points="42,8 26,20 26,25 39,25" fill="#DCE2E8" />
+                <polygon points="10,28 19,28 19,42 12,36" fill="#2B3036" />
+                <polygon points="38,28 29,28 29,42 36,36" fill="#2B3036" />
+                <polyline points="5,26 17,26 20,21 22,31 24,12 26,33 28,21 31,26 43,26" fill="none" stroke="#FF2A24" stroke-width="2.1" />
+              </svg>
+              <div class="header-title-wrap">
+                <span class="header-wordmark">MONOLITH</span>
+                <span class="header-sub">// AUTONOMOUS ENGINE</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="strap-pill" onclick="openSheet('devices')"><span class="status-dot"></span><span>W4 &middot; 78%</span></button>
+              <button class="icon-btn" onclick="openSheet('journal')" title="Quick Journal"><i data-lucide="clipboard-list" style="width:15px;height:15px;"></i></button>
+            </div>
+          </header>
+
+          <div class="app-scroll" id="app-scroll">
+            <section id="tab-today" class="tab-view active">
+              <div class="day-nav">
+                <button onclick="shiftDay(-1)" aria-label="Previous Day"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+                <span class="day-nav-label" id="day-label">SUN, DEC 06 &middot; LIVE</span>
+                <button onclick="shiftDay(1)" aria-label="Next Day"><i data-lucide="chevron-right" style="width:16px;height:16px;"></i></button>
+              </div>
+
+              <div class="triad-grid">
+                <div class="pillar-plate active-pillar" onclick="focusPillar('charge', this)">
+                  <div class="pillar-ring"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="#1E232A" stroke-width="5"/><circle id="ring-charge" cx="36" cy="36" r="30" fill="none" stroke="var(--optimal-tint)" stroke-width="5" stroke-dasharray="188.5" stroke-dashoffset="15"/></svg><span class="pillar-val" id="val-charge">92%</span></div>
+                  <div class="pillar-name">Charge</div><div class="pillar-sub" id="sub-charge">CNS PRIME</div>
+                </div>
+                <div class="pillar-plate" onclick="focusPillar('strain', this)">
+                  <div class="pillar-ring"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="#1E232A" stroke-width="5"/><circle id="ring-strain" cx="36" cy="36" r="30" fill="none" stroke="var(--crimson-glow)" stroke-width="5" stroke-dasharray="188.5" stroke-dashoffset="78"/></svg><span class="pillar-val" id="val-strain">12.4</span></div>
+                  <div class="pillar-name">Strain</div><div class="pillar-sub" id="sub-strain">OPT 14-17</div>
+                </div>
+                <div class="pillar-plate" onclick="focusPillar('sleep', this)">
+                  <div class="pillar-ring"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="#1E232A" stroke-width="5"/><circle id="ring-sleep" cx="36" cy="36" r="30" fill="none" stroke="var(--silver)" stroke-width="5" stroke-dasharray="188.5" stroke-dashoffset="26"/></svg><span class="pillar-val" id="val-sleep">86%</span></div>
+                  <div class="pillar-name">Sleep</div><div class="pillar-sub" id="sub-sleep">7H 42M</div>
+                </div>
+              </div>
+
+              <div class="m-card">
+                <div class="card-kicker"><span id="pillar-kicker">// SYSTEMIC READINESS BRIEF</span><span style="color:var(--crimson-glow);" id="pillar-badge">OPTIMAL WINDOW</span></div>
+                <p id="pillar-summary" style="font-size:12px;line-height:1.5;color:var(--silver);">Autonomic recovery sits +11% above 30-day baseline. HRV (108 ms) and low RHR (46 bpm) clear you for high-output hypertrophy or Zone 4 intervals today.</p>
+                <div class="threshold-bar"></div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);">
+                  <span>THRESHOLD: <strong style="color:var(--silver);" id="pillar-thresh">16.8 MAX</strong></span>
+                  <span onclick="switchTab('coach')" style="color:var(--crimson-glow);cursor:pointer;">ASK COACH &rarr;</span>
+                </div>
+              </div>
+
+              <div class="qrs-strip">
+                <div class="qrs-head">
+                  <div>
+                    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;color:var(--silver-muted);">LIVE TELEMETRY // QRS STREAM</div>
+                    <div class="live-bpm"><strong id="today-live-bpm">54</strong><span>BPM</span></div>
+                  </div>
+                  <div style="text-align:right;font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);">
+                    <div>RR: <strong style="color:var(--silver);" id="today-rr">1111 ms</strong></div>
+                    <div style="color:var(--optimal-tint);">STRESS: LOW (0.6)</div>
+                  </div>
+                </div>
+                <canvas id="qrs-canvas-today" class="qrs-canvas" width="340" height="54"></canvas>
+              </div>
+
+              <div class="quick-row">
+                <button class="quick-btn" onclick="switchTab('live'); toggleLiveWorkout(true);"><i data-lucide="zap" style="width:16px;height:16px;color:var(--crimson-glow);"></i><span>Workout</span></button>
+                <button class="quick-btn" onclick="openSheet('journal')"><i data-lucide="check-square" style="width:16px;height:16px;"></i><span>Journal</span></button>
+                <button class="quick-btn" onclick="openSheet('breathe')"><i data-lucide="wind" style="width:16px;height:16px;"></i><span>Breathe</span></button>
+                <button class="quick-btn" onclick="switchTab('sleep')"><i data-lucide="alarm-clock" style="width:16px;height:16px;"></i><span>Alarm</span></button>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-tile" onclick="switchTab('vitals')"><div class="metric-top"><span>HRV (RMSSD)</span><i data-lucide="activity" style="width:12px;height:12px;"></i></div><div class="metric-num" id="m-hrv">108<small>ms</small></div><div class="metric-delta" id="d-hrv">+12 ms vs 30d</div></div>
+                <div class="metric-tile" onclick="switchTab('vitals')"><div class="metric-top"><span>RESTING HR</span><i data-lucide="heart-pulse" style="width:12px;height:12px;"></i></div><div class="metric-num" id="m-rhr">46<small>bpm</small></div><div class="metric-delta" id="d-rhr">-3 bpm vs 30d</div></div>
+                <div class="metric-tile" onclick="switchTab('vitals')"><div class="metric-top"><span>SKIN TEMP</span><i data-lucide="thermometer" style="width:12px;height:12px;"></i></div><div class="metric-num" id="m-temp">-0.1<small>&deg;C</small></div><div class="metric-delta" id="d-temp">Baseline stable</div></div>
+                <div class="metric-tile" onclick="switchTab('vitals')"><div class="metric-top"><span>CALORIES</span><i data-lucide="flame" style="width:12px;height:12px;"></i></div><div class="metric-num" id="m-cal">2,640<small>kcal</small></div><div class="metric-delta warn">Adaptive TDEE</div></div>
+              </div>
+            </section>
+
+            <section id="tab-sleep" class="tab-view">
+              <div class="m-card">
+                <div class="card-kicker"><span>// SLEEP ARCHITECTURE</span><span style="color:var(--silver);">23:12 &rarr; 06:54</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px;">
+                  <div>
+                    <div style="font-family:var(--font-mono);font-size:30px;font-weight:700;color:var(--silver-bright);line-height:1;" id="sleep-dur-big">7h 42m</div>
+                    <div style="font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);margin-top:4px;">NEED: 8h 15m &middot; DEBT: <span style="color:var(--warn-tint);" id="sleep-debt-val">-33m</span></div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--optimal-tint);" id="sleep-eff-val">94%</div>
+                    <div style="font-family:var(--font-mono);font-size:9.5px;color:var(--silver-muted);">EFFICIENCY</div>
+                  </div>
+                </div>
+                <div class="chart-box" style="height:122px;"><canvas id="hypno-canvas" width="340" height="104"></canvas></div>
+                <div class="scrub-bar"><span>23:12</span><span id="hypno-readout" style="color:var(--silver);">TAP OR HOVER STAGE TRACE</span><span>06:54</span></div>
+                <div class="stage-row">
+                  <div class="stage-item"><span style="color:var(--deep-tint);">DEEP</span><div class="stage-track"><div class="stage-fill" id="bar-deep" style="width:26%;background:var(--deep-tint);"></div></div><span style="text-align:right;" id="txt-deep">1h 58m</span></div>
+                  <div class="stage-item"><span style="color:var(--rem-tint);">REM</span><div class="stage-track"><div class="stage-fill" id="bar-rem" style="width:23%;background:var(--rem-tint);"></div></div><span style="text-align:right;" id="txt-rem">1h 46m</span></div>
+                  <div class="stage-item"><span style="color:var(--light-tint);">LIGHT</span><div class="stage-track"><div class="stage-fill" id="bar-light" style="width:45%;background:var(--light-tint);"></div></div><span style="text-align:right;" id="txt-light">3h 28m</span></div>
+                  <div class="stage-item"><span style="color:var(--crimson-glow);">AWAKE</span><div class="stage-track"><div class="stage-fill" id="bar-awake" style="width:6%;background:var(--crimson-glow);"></div></div><span style="text-align:right;" id="txt-awake">0h 30m</span></div>
+                </div>
+              </div>
+              <div class="m-card">
+                <div class="card-kicker"><span>// HAPTIC SMART ALARM</span><span id="alarm-status-txt" style="color:var(--crimson-glow);">ARMED</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div><div style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--silver-bright);">06:30 <span style="font-size:11px;color:var(--silver-muted);">WINDOW 30M</span></div><div style="font-size:11px;color:var(--silver-muted);margin-top:2px;">Triggers WHOOP 4.0 haptic buzz in light sleep</div></div>
+                  <div class="toggle-switch on" id="alarm-toggle" onclick="toggleAlarm()"></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="tab-vitals" class="tab-view">
+              <div class="m-card">
+                <div class="card-kicker"><span>// DAYTIME STRESS TELEMETRY</span><span style="color:var(--silver);">AVG 1.1 &middot; LOW</span></div>
+                <div class="chart-box" style="height:108px;"><canvas id="stress-canvas" width="340" height="90"></canvas></div>
+                <div class="scrub-bar"><span>07:00</span><span>PEAK 2.4 @ 14:20</span><span>23:00</span></div>
+              </div>
+              <div class="m-card">
+                <div class="card-kicker"><span>// CLINICAL VITALS MONITOR</span><span>5 / 5 IN RANGE</span></div>
+                <div id="vitals-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+              </div>
+              <div class="m-card">
+                <div class="card-kicker"><span>// CAFFEINE DECAY &amp; HYDRATION</span><span id="caff-status" style="color:var(--optimal-tint);">CLEAR BY 23:00</span></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                  <div style="background:#080A0C;border:1px solid #1E2329;padding:8px;"><div style="font-family:var(--font-mono);font-size:9px;color:var(--silver-muted);">ACTIVE CAFFEINE</div><div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--silver-bright);" id="caff-mg">38 mg</div></div>
+                  <div style="background:#080A0C;border:1px solid #1E2329;padding:8px;"><div style="font-family:var(--font-mono);font-size:9px;color:var(--silver-muted);">HYDRATION</div><div style="font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--silver-bright);" id="water-ml">2.8 L</div></div>
+                </div>
+                <div class="seg-grid"><button class="metal-btn" onclick="addCaffeine(100)">+100mg Caff</button><button class="metal-btn" onclick="addWater(0.5)">+500ml Water</button></div>
+              </div>
+            </section>
+
+            <section id="tab-live" class="tab-view">
+              <div class="m-card m-card-crimson">
+                <div class="card-kicker"><span>// LIVE BLE CONSOLE &middot; WHOOP 4.0</span><span id="live-session-state" style="color:var(--crimson-glow);">STANDBY</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+                  <div class="live-bpm" style="font-size:34px;"><strong id="console-bpm">54</strong><span>BPM</span></div>
+                  <div style="text-align:right;font-family:var(--font-mono);">
+                    <div style="font-size:18px;font-weight:700;color:var(--silver-bright);" id="session-timer">00:00:00</div>
+                    <div style="font-size:10px;color:var(--silver-muted);">SESSION STRAIN: <strong style="color:var(--crimson-glow);" id="session-strain">0.0</strong></div>
+                  </div>
+                </div>
+                <canvas id="qrs-canvas-live" class="qrs-canvas" width="340" height="62"></canvas>
+                <div style="margin-top:10px;">
+                  <div class="zone-row"><span>Z5 MAX</span><div class="stage-track"><div class="stage-fill" style="width:4%;background:var(--crimson-glow);"></div></div><span>4%</span></div>
+                  <div class="zone-row"><span>Z4 THR</span><div class="stage-track"><div class="stage-fill" style="width:18%;background:#D9483B;"></div></div><span>18%</span></div>
+                  <div class="zone-row"><span>Z3 AER</span><div class="stage-track"><div class="stage-fill" style="width:36%;background:var(--warn-tint);"></div></div><span>36%</span></div>
+                  <div class="zone-row"><span>Z2 END</span><div class="stage-track"><div class="stage-fill" style="width:28%;background:var(--silver);"></div></div><span>28%</span></div>
+                  <div class="zone-row"><span>Z1 REC</span><div class="stage-track"><div class="stage-fill" style="width:14%;background:var(--titanium);"></div></div><span>14%</span></div>
+                </div>
+                <div class="seg-grid" style="margin-top:10px;"><button class="metal-btn crimson-cta" id="workout-toggle-btn" onclick="toggleLiveWorkout()">Start Session</button><button class="metal-btn" onclick="resetLiveWorkout()">Reset / Save</button></div>
+              </div>
+              <div class="m-card">
+                <div class="card-kicker"><span>// RECENT SESSIONS</span><span>AUTO-DETECT ON</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#080A0C;border:1px solid #1E2329;"><div><div class="card-title" style="font-size:12px;">UPPER HYPERTROPHY</div><div style="font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);">TODAY 14:05 &middot; 68 MIN &middot; AVG 134 BPM</div></div><div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--crimson-glow);">12.4</div></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:#080A0C;border:1px solid #1E2329;"><div><div class="card-title" style="font-size:12px;">INCLINE TREADMILL Z2</div><div style="font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);">YESTERDAY 08:15 &middot; 40 MIN &middot; AVG 128 BPM</div></div><div style="font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--silver-bright);">8.7</div></div>
+                </div>
+              </div>
+            </section>
+
+            <section id="tab-coach" class="tab-view">
+              <div class="m-card">
+                <div class="card-kicker"><span>// MONOLITH AI COACH</span><span>HRV &middot; SLEEP &middot; STRAIN</span></div>
+                <div class="threshold-bar"></div>
+                <div id="coach-thread" style="display:flex;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto;">
+                  <div class="coach-msg"><div class="coach-msg-head">// MORNING TELEMETRY BRIEF</div>Your CNS readiness is <strong>92%</strong> with <strong>108 ms HRV</strong> (+12 ms vs 30d). Deep sleep hit 1h 58m. Push target strain to <strong>14.0&ndash;16.8</strong> today; cut caffeine before 14:30 to clear the 33m sleep debt.</div>
+                </div>
+                <div class="chip-row" style="margin-top:10px;">
+                  <button class="prompt-chip" onclick="sendCoachPrompt('Should I push legs heavy today?')">Heavy legs today?</button>
+                  <button class="prompt-chip" onclick="sendCoachPrompt('What drove my HRV spike?')">What drove HRV?</button>
+                  <button class="prompt-chip" onclick="sendCoachPrompt('Optimal bedtime tonight?')">Bedtime target?</button>
+                </div>
+                <div class="chat-input-row">
+                  <input id="coach-input" class="chat-input" type="text" placeholder="Query biometric signals..." onkeydown="if(event.key==='Enter') sendCoachInput()" />
+                  <button class="metal-btn crimson-cta" style="padding:0 14px;" onclick="sendCoachInput()">Send</button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <nav class="bottom-nav">
+            <button class="nav-tab active" data-tab="today" onclick="switchTab('today')"><i data-lucide="gauge" style="width:18px;height:18px;"></i><span>Today</span></button>
+            <button class="nav-tab" data-tab="sleep" onclick="switchTab('sleep')"><i data-lucide="moon" style="width:18px;height:18px;"></i><span>Sleep</span></button>
+            <button class="nav-tab" data-tab="vitals" onclick="switchTab('vitals')"><i data-lucide="heart-pulse" style="width:18px;height:18px;"></i><span>Vitals</span></button>
+            <button class="nav-tab" data-tab="live" onclick="switchTab('live')"><i data-lucide="activity" style="width:18px;height:18px;"></i><span>Live</span></button>
+            <button class="nav-tab" data-tab="coach" onclick="switchTab('coach')"><i data-lucide="cpu" style="width:18px;height:18px;"></i><span>Coach</span></button>
+          </nav>
+
+          <div class="sheet-overlay" id="sheet-overlay" onclick="if(event.target===this) closeSheet()"><div class="sheet-panel" id="sheet-content"></div></div>
+
+          <div class="splash-overlay" id="splash-overlay">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;color:var(--silver-muted);">// TIER 1 &amp; TIER 2 HARDWARE LOCKUPS</div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;">
+              <div class="adaptive-icon-box">
+                <svg viewBox="0 0 108 108" width="84" height="84">
+                  <polygon points="16,20 46,44 46,52 22,52" fill="#8A939E" />
+                  <polygon points="92,20 62,44 62,52 86,52" fill="#DCE2E8" />
+                  <polygon points="24,58 40,58 40,88 28,76" fill="#2B3036" />
+                  <polygon points="84,58 68,58 68,88 80,76" fill="#2B3036" />
+                  <polygon points="44,58 54,84 64,58 58,58 54,70 50,58" fill="#5C646E" />
+                  <polyline points="14,55 40,55 45,46 50,66 54,28 59,70 64,46 69,55 94,55" fill="none" stroke="#FF2A24" stroke-width="3.6" />
+                </svg>
+              </div>
+              <div style="font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);">ANDROID ADAPTIVE ICON (F2-C)</div>
+              <div style="font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:0.18em;color:#DCE2E8;">MONOLITH</div>
+              <div class="threshold-bar" style="width:76%;"></div>
+              <div style="font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);">SPLASH LOCKUP (W2) // PURE #000000</div>
+            </div>
+            <button class="metal-btn crimson-cta" style="width:100%;" onclick="closeSplash()">Enter Telemetry Engine</button>
+          </div>
+
+          <div class="toast-bar" id="toast-bar"><span id="toast-text">Signal updated</span><span style="color:var(--crimson-glow);font-weight:700;">OK</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      peak: { tag:'PEAK', charge:92, chargeSub:'CNS PRIME', chargeColor:'var(--optimal-tint)', strain:12.4, strainSub:'OPT 14-17', sleep:86, sleepSub:'7H 42M', sleepDur:'7h 42m', sleepDebt:'-33m', sleepEff:'94%', hrv:108, hrvDelta:'+12 ms vs 30d', hrvNeg:false, rhr:46, rhrDelta:'-3 bpm vs 30d', rhrNeg:false, temp:'-0.1', tempDelta:'Baseline stable', cal:'2,640', bpmBase:54, badge:'OPTIMAL WINDOW', thresh:'16.8 MAX', summary:'Autonomic recovery sits +11% above 30-day baseline. HRV (108 ms) and low RHR (46 bpm) clear you for high-output hypertrophy or Zone 4 intervals today.', stages:{ deep:['1h 58m',26], rem:['1h 46m',23], light:['3h 28m',45], awake:['0h 30m',6] }, stressCurve:[0.4,0.5,0.7,0.9,1.2,1.0,1.4,2.4,2.1,1.3,0.9,0.7,0.5,0.4] },
+      strain: { tag:'HIGH STRAIN', charge:68, chargeSub:'MODERATE', chargeColor:'var(--warn-tint)', strain:16.4, strainSub:'PEAK LOAD', sleep:79, sleepSub:'7H 05M', sleepDur:'7h 05m', sleepDebt:'-54m', sleepEff:'90%', hrv:84, hrvDelta:'-4 ms vs 30d', hrvNeg:false, rhr:51, rhrDelta:'+2 bpm vs 30d', rhrNeg:false, temp:'+0.2', tempDelta:'Post-session lift', cal:'3,280', bpmBase:64, badge:'THRESHOLD REACHED', thresh:'16.5 CAP', summary:'Cumulative cardiovascular load has reached 16.4 (99% of daily threshold). Prioritize glycogen replenishment, electrolytes, and parasympathetic wind-down.', stages:{ deep:['1h 32m',22], rem:['1h 28m',21], light:['3h 34m',50], awake:['0h 31m',7] }, stressCurve:[0.6,0.8,1.1,1.5,2.2,2.8,2.6,1.9,1.7,1.4,1.2,1.0,0.8,0.7] },
+      fatigue: { tag:'CNS FATIGUE', charge:38, chargeSub:'DEGRADED', chargeColor:'var(--crimson-glow)', strain:6.2, strainSub:'CAP 9.5', sleep:61, sleepSub:'5H 38M', sleepDur:'5h 38m', sleepDebt:'-1h 48m', sleepEff:'82%', hrv:58, hrvDelta:'-29 ms vs 30d', hrvNeg:true, rhr:58, rhrDelta:'+9 bpm vs 30d', rhrNeg:true, temp:'+0.6', tempDelta:'Elevated +0.6°C', cal:'2,120', bpmBase:71, badge:'CNS PROTECT MODE', thresh:'9.5 LIMIT', summary:'Sympathetic overdrive detected: HRV dropped 33% below baseline with +0.6°C skin temp deviation. Cap output to Zone 1–2 recovery and extend tonight’s sleep window.', stages:{ deep:['0h 54m',16], rem:['0h 58m',17], light:['3h 02m',54], awake:['0h 44m',13] }, stressCurve:[1.2,1.4,1.8,2.1,2.4,2.3,2.6,2.7,2.5,2.2,1.9,1.8,1.6,1.5] }
+    };
+    let currentScenario = 'peak', dayOffset = 0, liveBpm = 54, workoutActive = false, workoutSeconds = 0, workoutStrain = 0.0, workoutTimer = null, caffMg = 38, waterL = 2.8, alarmArmed = true, breathTimer = null, qrsPhase = 0;
+    const loggedJournal = new Set(['Magnesium', 'Creatine', 'Hydration 3L+']);
+    const JOURNAL_ITEMS = [{name:'Magnesium',impact:'+6% HRV'},{name:'Creatine',impact:'+3% Charge'},{name:'Cold Plunge',impact:'+4% HRV'},{name:'Late Meal',impact:'-9% Deep'},{name:'Alcohol',impact:'-18% Charge'},{name:'Hydration 3L+',impact:'+5% Eff'}];
+    const HYPNO = [{stage:'AWAKE',lvl:0,label:'23:12 · Latency'},{stage:'LIGHT',lvl:2,label:'23:24 · Light Sleep'},{stage:'DEEP',lvl:3,label:'23:52 · Deep SWS'},{stage:'LIGHT',lvl:2,label:'00:40 · Transition'},{stage:'REM',lvl:1,label:'01:08 · REM 1'},{stage:'DEEP',lvl:3,label:'01:45 · Deep SWS'},{stage:'LIGHT',lvl:2,label:'02:27 · Light Sleep'},{stage:'AWAKE',lvl:0,label:'03:10 · Micro-Wake'},{stage:'LIGHT',lvl:2,label:'03:18 · Light Sleep'},{stage:'REM',lvl:1,label:'04:05 · REM 2'},{stage:'DEEP',lvl:3,label:'04:50 · Deep SWS'},{stage:'REM',lvl:1,label:'05:35 · REM 3'},{stage:'LIGHT',lvl:2,label:'06:20 · Alarm Window'}];
+
+    function showToast(msg) { const el = document.getElementById('toast-bar'); document.getElementById('toast-text').textContent = msg; el.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2200); }
+    function switchTab(tab) { document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active')); document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active')); document.getElementById('tab-' + tab).classList.add('active'); document.querySelector(`.nav-tab[data-tab="${tab}"]`).classList.add('active'); if (tab === 'sleep') drawHypnogram(); if (tab === 'vitals') drawStressChart(); }
+    function setPaletteMode(mode) { document.body.classList.toggle('mode-strict', mode === 'strict'); document.getElementById('mode-hybrid-btn').classList.toggle('active', mode === 'hybrid'); document.getElementById('mode-strict-btn').classList.toggle('active', mode === 'strict'); drawHypnogram(); drawStressChart(); showToast(mode === 'strict' ? 'Strict Obsidian + Crimson mode' : 'Hybrid Tactical telemetry mode'); }
+    function setScenario(key) {
+      currentScenario = key; const s = SCENARIOS[key];
+      document.querySelectorAll('[data-scenario]').forEach(b => b.classList.toggle('active', b.dataset.scenario === key));
+      document.getElementById('state-tag').textContent = s.tag;
+      document.getElementById('val-charge').textContent = s.charge + '%'; document.getElementById('sub-charge').textContent = s.chargeSub;
+      const rc = document.getElementById('ring-charge'); rc.style.stroke = s.chargeColor; rc.setAttribute('stroke-dashoffset', (188.5*(1-s.charge/100)).toFixed(1));
+      document.getElementById('val-strain').textContent = s.strain.toFixed(1); document.getElementById('sub-strain').textContent = s.strainSub;
+      document.getElementById('ring-strain').setAttribute('stroke-dashoffset', (188.5*(1-Math.min(s.strain/21,1))).toFixed(1));
+      document.getElementById('val-sleep').textContent = s.sleep + '%'; document.getElementById('sub-sleep').textContent = s.sleepSub;
+      document.getElementById('ring-sleep').setAttribute('stroke-dashoffset', (188.5*(1-s.sleep/100)).toFixed(1));
+      document.getElementById('pillar-badge').textContent = s.badge; document.getElementById('pillar-thresh').textContent = s.thresh; document.getElementById('pillar-summary').textContent = s.summary;
+      document.getElementById('m-hrv').innerHTML = `${s.hrv}<small>ms</small>`; document.getElementById('d-hrv').textContent = s.hrvDelta; document.getElementById('d-hrv').className = 'metric-delta' + (s.hrvNeg ? ' neg' : '');
+      document.getElementById('m-rhr').innerHTML = `${s.rhr}<small>bpm</small>`; document.getElementById('d-rhr').textContent = s.rhrDelta; document.getElementById('d-rhr').className = 'metric-delta' + (s.rhrNeg ? ' neg' : '');
+      document.getElementById('m-temp').innerHTML = `${s.temp}<small>&deg;C</small>`; document.getElementById('d-temp').textContent = s.tempDelta; document.getElementById('m-cal').innerHTML = `${s.cal}<small>kcal</small>`;
+      document.getElementById('sleep-dur-big').textContent = s.sleepDur; document.getElementById('sleep-debt-val').textContent = s.sleepDebt; document.getElementById('sleep-eff-val').textContent = s.sleepEff;
+      ['deep','rem','light','awake'].forEach(st => { document.getElementById('txt-'+st).textContent = s.stages[st][0]; document.getElementById('bar-'+st).style.width = s.stages[st][1]+'%'; });
+      if (!workoutActive) { liveBpm = s.bpmBase; updateWorkoutUI(); }
+      renderVitalsList(); drawHypnogram(); drawStressChart();
+    }
+    function focusPillar(pillar, el) {
+      document.querySelectorAll('.pillar-plate').forEach(p => p.classList.remove('active-pillar')); el.classList.add('active-pillar');
+      const s = SCENARIOS[currentScenario];
+      const map = { charge:['// SYSTEMIC READINESS BRIEF', s.badge, s.summary], strain:['// CARDIOVASCULAR STRAIN', `TARGET ${s.strainSub}`, `Current day strain is ${s.strain.toFixed(1)} via WHOOP 4.0 BLE RR packets.`], sleep:['// SLEEP PERFORMANCE', `${s.sleepEff} EFFICIENCY`, `Logged ${s.sleepDur} asleep with ${s.stages.deep[0]} Deep and ${s.stages.rem[0]} REM.`] };
+      document.getElementById('pillar-kicker').textContent = map[pillar][0]; document.getElementById('pillar-badge').textContent = map[pillar][1]; document.getElementById('pillar-summary').textContent = map[pillar][2];
+    }
+    function shiftDay(delta) { dayOffset = Math.min(0, Math.max(-6, dayOffset + delta)); const d = new Date(2026, 11, 6 + dayOffset); const str = d.toLocaleDateString('en-US', {weekday:'short',month:'short',day:'2-digit'}).toUpperCase(); document.getElementById('day-label').textContent = dayOffset === 0 ? `${str} · LIVE` : `${str} · ARCHIVE`; }
+    function renderVitalsList() {
+      const s = SCENARIOS[currentScenario];
+      const rows = [{name:'HRV (RMSSD)',val:`${s.hrv} ms`,base:'Baseline 92–112 ms',pct:Math.min(95,Math.max(15,s.hrv-18)),alert:s.hrvNeg},{name:'RESTING HEART RATE',val:`${s.rhr} bpm`,base:'Baseline 45–52 bpm',pct:Math.min(95,Math.max(20,110-s.rhr)),alert:s.rhrNeg},{name:'BLOOD OXYGEN (SpO2)',val:'98%',base:'Baseline 96–99%',pct:88,alert:false},{name:'RESPIRATORY RATE',val:'14.2 rpm',base:'Baseline 13.5–15.0',pct:64,alert:false},{name:'SKIN TEMPERATURE',val:`${s.temp}°C`,base:'30d Deviation ±0.4°C',pct:s.temp.startsWith('+0.6')?92:52,alert:s.temp.startsWith('+0.6')}];
+      document.getElementById('vitals-list').innerHTML = rows.map(r => `<div style="background:#080A0C;border:1px solid #1E2329;padding:8px 10px;"><div style="display:flex;justify-content:space-between;"><span style="font-family:var(--font-mono);font-size:10px;color:var(--silver-muted);">${r.name}</span><span style="font-family:var(--font-mono);font-size:14px;font-weight:700;color:${r.alert?'var(--crimson-glow)':'var(--silver-bright)'};">${r.val}</span></div><div class="stage-track" style="height:5px;margin:6px 0 4px;"><div class="stage-fill" style="width:${r.pct}%;background:${r.alert?'var(--crimson-glow)':'var(--silver)'};"></div></div><div style="font-family:var(--font-mono);font-size:9px;color:var(--titanium);">${r.base}</div></div>`).join('');
+    }
+    function addCaffeine(mg) { caffMg += mg; document.getElementById('caff-mg').textContent = `${caffMg} mg`; const st = document.getElementById('caff-status'); st.textContent = caffMg > 120 ? 'SLEEP IMPACT RISK' : 'CLEAR BY 23:00'; st.style.color = caffMg > 120 ? 'var(--crimson-glow)' : 'var(--optimal-tint)'; showToast(`Logged +${mg}mg caffeine`); }
+    function addWater(l) { waterL = +(waterL + l).toFixed(1); document.getElementById('water-ml').textContent = `${waterL.toFixed(1)} L`; showToast(`Logged +${Math.round(l*1000)}ml water`); }
+    function toggleAlarm() { alarmArmed = !alarmArmed; document.getElementById('alarm-toggle').classList.toggle('on', alarmArmed); const lbl = document.getElementById('alarm-status-txt'); lbl.textContent = alarmArmed ? 'ARMED' : 'DISARMED'; lbl.style.color = alarmArmed ? 'var(--crimson-glow)' : 'var(--titanium)'; }
+    function toggleLiveWorkout(force) {
+      if (force === true && workoutActive) return;
+      workoutActive = force === true ? true : !workoutActive;
+      document.getElementById('workout-toggle-btn').textContent = workoutActive ? 'Pause Session' : 'Resume Session';
+      document.getElementById('live-session-state').textContent = workoutActive ? 'RECORDING · BLE 1HZ' : 'PAUSED';
+      clearInterval(workoutTimer);
+      if (workoutActive) {
+        liveBpm = Math.max(liveBpm, 126);
+        workoutTimer = setInterval(() => { workoutSeconds++; workoutStrain = +(workoutStrain + 0.04).toFixed(1); liveBpm = Math.min(176, Math.max(118, Math.round(liveBpm + (Math.random()*6 - 2.6)))); updateWorkoutUI(); }, 1000);
+      }
+      updateWorkoutUI();
+    }
+    function resetLiveWorkout() { clearInterval(workoutTimer); workoutActive = false; workoutSeconds = 0; workoutStrain = 0.0; liveBpm = SCENARIOS[currentScenario].bpmBase; document.getElementById('workout-toggle-btn').textContent = 'Start Session'; document.getElementById('live-session-state').textContent = 'STANDBY'; updateWorkoutUI(); }
+    function updateWorkoutUI() { const h = String(Math.floor(workoutSeconds/3600)).padStart(2,'0'), m = String(Math.floor((workoutSeconds%3600)/60)).padStart(2,'0'), s = String(workoutSeconds%60).padStart(2,'0'); document.getElementById('session-timer').textContent = `${h}:${m}:${s}`; document.getElementById('session-strain').textContent = workoutStrain.toFixed(1); document.getElementById('console-bpm').textContent = liveBpm; document.getElementById('today-live-bpm').textContent = liveBpm; document.getElementById('today-rr').textContent = Math.round(60000/Math.max(40,liveBpm)) + ' ms'; }
+    function qrsShape(t) { if (t>0.12&&t<0.20) return Math.sin(((t-0.12)/0.08)*Math.PI)*0.18; if (t>=0.28&&t<0.31) return -0.22*((t-0.28)/0.03); if (t>=0.31&&t<0.35) return -0.22+1.22*((t-0.31)/0.04); if (t>=0.35&&t<0.39) return 1.0-1.48*((t-0.35)/0.04); if (t>=0.39&&t<0.43) return -0.48+0.48*((t-0.39)/0.04); if (t>0.56&&t<0.70) return Math.sin(((t-0.56)/0.14)*Math.PI)*0.26; return 0; }
+    function drawQrsOn(id) { const c = document.getElementById(id); if (!c) return; const ctx = c.getContext('2d'), w = c.width, h = c.height; ctx.clearRect(0,0,w,h); ctx.strokeStyle = 'rgba(92,100,110,0.14)'; ctx.lineWidth = 1; for (let x=0;x<w;x+=34){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();} ctx.save(); ctx.strokeStyle='#FF2A24'; ctx.lineWidth=2; ctx.shadowColor='#E10600'; ctx.shadowBlur=10; ctx.beginPath(); const cycles = workoutActive ? 3.2 : 2.1; for (let x=0;x<=w;x+=2){const y=h*0.62-qrsShape(((x/w)*cycles+qrsPhase)%1)*(h*0.48); x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);} ctx.stroke(); ctx.restore(); }
+    function animateQrs() { qrsPhase = (qrsPhase + (workoutActive ? 0.018 : 0.009)) % 1; drawQrsOn('qrs-canvas-today'); drawQrsOn('qrs-canvas-live'); requestAnimationFrame(animateQrs); }
+    function drawHypnogram(hi = -1) { const c = document.getElementById('hypno-canvas'); if (!c) return; const ctx = c.getContext('2d'), w = c.width, h = c.height; ctx.clearRect(0,0,w,h); const cs = getComputedStyle(document.body); const col = {AWAKE:'#FF2A24',REM:cs.getPropertyValue('--rem-tint').trim()||'#94A3B8',LIGHT:cs.getPropertyValue('--light-tint').trim()||'#5C646E',DEEP:cs.getPropertyValue('--deep-tint').trim()||'#DCE2E8'}; const segW = w/HYPNO.length, yMap = [14,38,62,86]; HYPNO.forEach((seg,i)=>{ctx.fillStyle=col[seg.stage];ctx.globalAlpha=(hi===-1||hi===i)?1:0.35;ctx.fillRect(i*segW+1,yMap[seg.lvl]-6,segW-2,12);}); ctx.globalAlpha=1; }
+    function drawStressChart() { const c = document.getElementById('stress-canvas'); if (!c) return; const ctx = c.getContext('2d'), w = c.width, h = c.height; ctx.clearRect(0,0,w,h); const pts = SCENARIOS[currentScenario].stressCurve, step = w/(pts.length-1); const ty = h-(2.0/3.0)*(h-14)-6; ctx.strokeStyle='rgba(225,6,0,0.45)'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(0,ty); ctx.lineTo(w,ty); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); pts.forEach((v,i)=>{const x=i*step,y=h-(v/3.0)*(h-14)-6; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}); ctx.strokeStyle='#DCE2E8'; ctx.lineWidth=2; ctx.stroke(); pts.forEach((v,i)=>{if(v>=2.0){ctx.fillStyle='#FF2A24';ctx.fillRect(i*step-3,h-(v/3.0)*(h-14)-9,6,6);}}); }
+    function sendCoachPrompt(t) { document.getElementById('coach-input').value = t; sendCoachInput(); }
+    function sendCoachInput() { const inp = document.getElementById('coach-input'), q = inp.value.trim(); if (!q) return; inp.value = ''; const th = document.getElementById('coach-thread'); th.innerHTML += `<div class="coach-msg user"><div class="coach-msg-head">// YOU</div>${q}</div>`; const s = SCENARIOS[currentScenario]; let r = `Current telemetry (${s.charge}% Charge, ${s.hrv} ms HRV, ${s.strain.toFixed(1)} Strain) aligns with your ${s.thresh} threshold.`; if (/leg|heavy|train/i.test(q)) r = currentScenario === 'fatigue' ? `Hold off on heavy axial loading (${s.charge}% Charge, ${s.hrv} ms HRV). Swap for 30 min Zone 2 + mobility.` : `Green light for heavy lower-body volume. HRV (${s.hrv} ms) and RHR (${s.rhr} bpm) clear you up to 15.5 strain.`; else if (/hrv/i.test(q)) r = `Top Journal drivers: Magnesium (+6% HRV) and Hydration 3L+ (+5% Efficiency), with 0 alcohol over 72h.`; else if (/bed|sleep/i.test(q)) r = `Target lights-out by 22:45 to clear your ${s.sleepDebt} debt before your 06:30 Smart Alarm.`; th.innerHTML += `<div class="coach-msg"><div class="coach-msg-head">// MONOLITH ENGINE</div>${r}</div>`; th.scrollTop = th.scrollHeight; }
+    function openSheet(type) { clearInterval(breathTimer); const p = document.getElementById('sheet-content'); if (type === 'journal') { p.innerHTML = `<div class="sheet-header"><span class="card-title">DAILY JOURNAL</span><button class="icon-btn" onclick="closeSheet()">&times;</button></div><div class="journal-grid" id="journal-grid"></div><button class="metal-btn crimson-cta" onclick="closeSheet();showToast('Journal synced');">Save Journal</button>`; renderJournalGrid(); } else if (type === 'breathe') { p.innerHTML = `<div class="sheet-header"><span class="card-title">4-4-4-4 BOX BREATH</span><button class="icon-btn" onclick="closeSheet()">&times;</button></div><div class="breath-ring" id="breath-ring"><div style="font-family:var(--font-display);font-size:16px;font-weight:700;" id="breath-phase">READY</div><div style="font-family:var(--font-mono);font-size:24px;font-weight:700;color:var(--crimson-glow);" id="breath-sec">4</div></div><button class="metal-btn crimson-cta" id="breath-start-btn" onclick="startBreathPacer()">Start Pacer</button>`; } else if (type === 'devices') { p.innerHTML = `<div class="sheet-header"><span class="card-title">TELEMETRY SOURCES</span><button class="icon-btn" onclick="closeSheet()">&times;</button></div><div style="background:#080A0C;border:1px solid var(--crimson);padding:10px;font-family:var(--font-mono);font-size:11px;display:flex;justify-content:space-between;"><div><strong style="color:#fff;">WHOOP 4.0 STRAP</strong><div style="font-size:9.5px;color:var(--silver-muted);">BLE 1HZ · BATT 78%</div></div><span style="color:var(--optimal-tint);">PRIMARY</span></div><button class="metal-btn" onclick="closeSheet();showToast('BLE packets synced');">Force Sync</button>`; } document.getElementById('sheet-overlay').classList.add('open'); }
+    function renderJournalGrid() { const g = document.getElementById('journal-grid'); if (!g) return; g.innerHTML = JOURNAL_ITEMS.map(it => { const a = loggedJournal.has(it.name); return `<div class="journal-item ${a?'logged':''}" onclick="toggleJournal('${it.name}')"><div><div style="font-weight:600;">${it.name}</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--silver-muted);">${it.impact}</div></div><span style="font-family:var(--font-mono);color:${a?'var(--crimson-glow)':'var(--titanium)'};">${a?'ON':'+'}</span></div>`; }).join(''); }
+    function toggleJournal(n) { loggedJournal.has(n) ? loggedJournal.delete(n) : loggedJournal.add(n); renderJournalGrid(); }
+    function startBreathPacer() { clearInterval(breathTimer); const ph = ['INHALE','HOLD','EXHALE','HOLD']; let idx = 0, s = 4; const tick = () => { document.getElementById('breath-phase').textContent = ph[idx]; document.getElementById('breath-sec').textContent = s; document.getElementById('breath-ring').style.transform = (idx<2)?'scale(1.12)':'scale(0.92)'; s--; if (s<1){s=4;idx=(idx+1)%4;} }; tick(); breathTimer = setInterval(tick, 1000); }
+    function closeSheet() { clearInterval(breathTimer); document.getElementById('sheet-overlay').classList.remove('open'); }
+    function openSplash() { document.getElementById('splash-overlay').classList.add('open'); }
+    function closeSplash() { document.getElementById('splash-overlay').classList.remove('open'); }
+
+    window.addEventListener('load', () => {
+      if (window.lucide) lucide.createIcons();
+      setScenario('peak');
+      animateQrs();
+      const hc = document.getElementById('hypno-canvas');
+      if (hc) {
+        const inspect = x => { const r = hc.getBoundingClientRect(); const i = Math.min(HYPNO.length-1, Math.max(0, Math.floor(((x-r.left)/r.width)*HYPNO.length))); document.getElementById('hypno-readout').textContent = HYPNO[i].label; drawHypnogram(i); };
+        hc.addEventListener('mousemove', e => inspect(e.clientX));
+        hc.addEventListener('click', e => inspect(e.clientX));
+        hc.addEventListener('mouseleave', () => { document.getElementById('hypno-readout').textContent = 'TAP OR HOVER STAGE TRACE'; drawHypnogram(-1); });
+      }
+    });
+  </script>
+</body>
+</html>
